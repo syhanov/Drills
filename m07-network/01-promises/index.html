@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Тренажёр M07 — порядок сообщений</title>
+  <script src="app.js" defer></script>
+  <style>
+    body {
+      max-width: 58rem;
+      margin: 2rem auto;
+      padding: 0 1rem;
+      color: #20242b;
+      background: #fafafa;
+      font-family: system-ui, sans-serif;
+      line-height: 1.6;
+    }
+    code, #output { font-family: ui-monospace, monospace; }
+    code { overflow-wrap: anywhere; }
+    li + li { margin-top: 0.5rem; }
+    fieldset { margin: 1.5rem 0; }
+    button {
+      margin: 0.25rem;
+      padding: 0.5rem 0.75rem;
+      font: inherit;
+      cursor: pointer;
+    }
+    button:disabled { cursor: wait; }
+    :focus-visible { outline: 3px solid #265ab6; outline-offset: 3px; }
+    #output { min-height: 3rem; overflow-wrap: anywhere; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Порядок сообщений</h1>
+    <p>Два примера для промисов и очередей браузера. Запуск начинается только по кнопке; сеть и API-ключ не нужны.</p>
+    <ol>
+      <li>Сначала прочитай <code>app.js</code>. Для <code>runQueues</code> и <code>runChain</code> запиши порядок всех сообщений и значения в них. До этого кнопки не нажимай.</li>
+      <li>Запусти каждый пример и сравни вывод с предсказанием. При расхождении оставь исходный ответ и допиши правило, которое объясняет фактический порядок.</li>
+      <li>В <code>runQueues</code> убери <code>return</code> перед <code>value + 1</code>. Сначала предскажи новое значение во втором <code>then</code>, затем сохрани файл и запусти пример. Верни <code>return</code>.</li>
+      <li>В <code>runChain</code> убери <code>return</code> перед <code>10</code> внутри <code>catch</code>. Предскажи значение после <code>finally</code>, потом проверь. Верни <code>return</code>.</li>
+    </ol>
+    <p>Предсказания, наблюдения и объяснения сохрани в <code>m07-network/observations.md</code> drills-репо. Перед сдачей верни исходный код обоих примеров.</p>
+    <fieldset>
+      <legend>Запуск примера</legend>
+      <button id="run-queues" type="button">Очереди: запустить</button>
+      <button id="run-chain" type="button">Цепочка с ошибкой: запустить</button>
+    </fieldset>
+    <h2>Фактический вывод</h2>
+    <p id="status" role="status">Сначала запиши предсказание, затем выбери пример.</p>
+    <ol id="output" aria-live="polite"></ol>
+    <p>Те же сообщения видны в Console DevTools. Каждый запуск очищает вывод на странице; консоль можно очистить отдельно.</p>
+  </main>
+</body>
+</html>
